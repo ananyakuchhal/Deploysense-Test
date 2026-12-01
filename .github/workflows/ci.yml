@@ -1,0 +1,41 @@
+
+name: DeploySense Test Pipeline
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  successful-job:
+    name: Successful Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run successful build
+        run: |
+          echo "Starting build..."
+          echo "Installing dependencies..."
+          echo "Build completed successfully!"
+
+  failing-job:
+    name: Intentional Failure
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Simulate dependency installation
+        run: |
+          echo "Installing dependencies..."
+          echo "Checking package versions..."
+
+      - name: Simulate build failure
+        run: |
+          echo "ERROR: Unable to resolve package dependency"
+          echo "Build failed because a required package is missing."
+          exit 1
