@@ -1,0 +1,22 @@
+name: DeploySense Successful Pipeline
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  successful-build:
+    name: Successful Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run successful build
+        run: |
+          echo "Starting build..."
+          echo "Installing dependencies..."
+          echo "Build completed successfully!"
+          echo "All checks passed!"
