@@ -1,0 +1,23 @@
+
+name: Gemini Analysis Test
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  dependency-failure:
+    name: Dependency Installation Failure
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Simulate dependency error
+        run: |
+          echo "Starting dependency installation..."
+          echo "ERROR: Unable to resolve package dependency"
+          echo "Build failed because a required package is missing."
+          exit 1
